@@ -26,6 +26,7 @@ public sealed class OpenMeteoClient
     public static string BuildUrl(Place place) =>
         FormattableString.Invariant(
             $"https://api.open-meteo.com/v1/forecast?latitude={place.Latitude:0.####}&longitude={place.Longitude:0.####}") +
+        (place.Elevation is { } meters ? FormattableString.Invariant($"&elevation={meters:0.#}") : "") +
         $"&hourly={HourlyVars}&daily={DailyVars}&models={Model}&wind_speed_unit=ms" +
         "&timezone=Europe%2FPrague&forecast_days=3";
 
@@ -105,7 +106,11 @@ public sealed class OpenMeteoClient
             daily = new DailySeries();
         }
 
-        return new ForecastResult { Place = place, Hourly = hourly, Daily = daily, FetchedUtc = fetchedUtc, Model = Model };
+        var elevation = root.TryGetProperty("elevation", out var el) && el.ValueKind == JsonValueKind.Number ? el.GetDouble() : double.NaN;
+        return new ForecastResult
+        {
+            Place = place, Hourly = hourly, Daily = daily, FetchedUtc = fetchedUtc, Model = Model, Elevation = elevation,
+        };
     }
 
     private static DateTime[] Times(JsonElement arr) =>

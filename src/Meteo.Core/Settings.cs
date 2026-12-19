@@ -9,10 +9,18 @@ public sealed class AppSettings
     /// Místa, která se střídají, v tomto pořadí. Každé místo je ICAO kód letiště (LKPR), název místa z <see cref="CustomPlaces"/>
     /// nebo souřadnice ("49.58, 15.76").
     /// </summary>
-    public List<string> Places { get; set; } = ["LKLT", "LKPR", "LKKO", "LKSU", "LKTB", "LKJI", "LKPI", "Nové Veselí"];
+    //public List<string> Places { get; set; } = ["LKLT", "LKPR", "LKKO", "LKSU", "LKTB", "LKJI", "LKPI", "Nové Veselí"];
 
     /// <summary>Vlastní místa mimo databázi letišť: Place(ICAO nebo "", název, zeměpisná šířka, délka, obec pro Flymet).</summary>
-    public List<Place> CustomPlaces { get; set; } = [new Place("", "Nové Veselí", 49.5197, 15.9086, "Nové Veselí")];
+    //public List<Place> CustomPlaces { get; set; } = [new Place("", "Nové Veselí", 49.5197, 15.9086, "Nové Veselí")];
+
+    public List<string> Places { get; set; } = ["LKLT", "LKPR", "LKKO", "LKSU", "LKTB", "LKJI", "LKPI", "Nové Veselí", "Praděd"];
+
+    /// <summary>Vlastní místa mimo databázi letišť: Place(ICAO nebo "", název, zeměpisná šířka, délka, obec pro Flymet, nadmořská výška v metrech).</summary>
+    public List<Place> CustomPlaces { get; set; } = [new Place("", "Nové Veselí", 49.5197, 15.9086, "Nové Veselí"), new Place("", "Praděd", 50.0833, 17.2308, "Praděd", 1491)];
+
+
+
 
     /// <summary>Jak dlouho se zobrazuje jedno místo (nejméně 10 s).</summary>
     public int RotateSeconds { get; set; } = 10;

@@ -268,6 +268,8 @@ public sealed class Dashboard : FrameworkElement
         var st = _state;
         var name = st?.Place.Title ?? "Meteo";
         Text(dc, " " + name.ToUpper(Cs), ox, oy, Vga.White);
+        if (st?.Forecast is { } fe && !double.IsNaN(fe.Elevation))
+            Text(dc, $"  {fe.Elevation.ToString("0", Cs)} m n. m.", ox + (1 + name.Length) * cw, oy, Vga.Gray);
         Text(dc, Cap(DateTime.Now.ToString("ddd d.M.yyyy HH:mm", Cs)) + " ", ox + cols * cw, oy, Vga.Yellow, TextAlignment.Right);
 
         string sub = " ČHMÚ ALADIN · předpověď na 72 hodin";
